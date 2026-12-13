@@ -1,6 +1,6 @@
 # 2. Cách vận hành
 
-> Cập nhật: 2026-11-19 (thêm mục 3bis: chạy local để test dữ liệu trên nhánh mới, cho cả 3 app). Không
+> Cập nhật: 2026-12-13 (VoiceScribe: thêm biến môi trường cho tính năng tóm tắt cuộc họp bằng AI). Không
 > ghi giá trị bí mật nào trong tài liệu này. Chỉ ghi **tên** biến môi trường.
 
 ## 1. Sơ đồ chạy thật
@@ -27,11 +27,11 @@ Frontend dùng chung: `packages/app-core`, `packages/ui`, `packages/shared`, `pa
 
 **Thiết lập trên Railway, không đưa vào Git:**
 
-| App                | Biến                                                                                                                                                     |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Smart Task Manager | `ConnectionStrings__DefaultConnection`, cấu hình `Jwt__*` (khóa ký token)                                                                                |
-| Content Manager    | `DATABASE_URL`, `Jwt__Secret` (tối thiểu 32 ký tự; thiếu là backend không khởi động)                                                                     |
-| VoiceScribe        | `DATABASE_URL`, `JWT_SECRET`, `HF_TOKEN`, tùy chọn `SIGNUP_CODE`, `MAX_UPLOAD_MB`, `MAX_CONCURRENT_JOBS`, `CHUNK_CONCURRENCY`, `DIARIZATION_SERVICE_URL` |
+| App                | Biến                                                                                                                                                                                                                                                                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Smart Task Manager | `ConnectionStrings__DefaultConnection`, cấu hình `Jwt__*` (khóa ký token)                                                                                                                                                                                                          |
+| Content Manager    | `DATABASE_URL`, `Jwt__Secret` (tối thiểu 32 ký tự; thiếu là backend không khởi động)                                                                                                                                                                                               |
+| VoiceScribe        | `DATABASE_URL`, `JWT_SECRET`, `HF_TOKEN`, tùy chọn `SIGNUP_CODE`, `MAX_UPLOAD_MB`, `MAX_CONCURRENT_JOBS`, `CHUNK_CONCURRENCY`, `DIARIZATION_SERVICE_URL`, `SUMMARY_MODELS` (JSON whitelist model tóm tắt cuộc họp, tùy chọn — có fallback mặc định), `MAX_CONCURRENT_SUMMARY_JOBS` |
 
 **Khi build giao diện (địa chỉ công khai, không phải bí mật):**
 

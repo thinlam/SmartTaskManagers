@@ -16,6 +16,7 @@ import {
   RotateCcw,
   RotateCw,
   Search,
+  Sparkles,
   Subtitles,
   Trash2,
   X,
@@ -348,10 +349,12 @@ export function RecordingDetailPage({
   id,
   onBack,
   onChanged,
+  onOpenSummary,
 }: {
   id: string;
   onBack: () => void;
   onChanged: () => void;
+  onOpenSummary: (id: string) => void;
 }) {
   const toast = useToast();
   const recording = useAsync(() => api.recordings.get(id), [id]);
@@ -849,6 +852,9 @@ export function RecordingDetailPage({
               <span data-tour="export-menu">
                 <ExportMenu doc={exportDoc(rec)} />
               </span>
+              <button onClick={() => onOpenSummary(id)} className={secondaryButtonClass}>
+                <Sparkles className="h-3.5 w-3.5" /> Tóm tắt cuộc họp
+              </button>
             </>
           )}
           {done && (

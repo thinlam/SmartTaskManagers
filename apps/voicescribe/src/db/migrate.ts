@@ -134,6 +134,25 @@ const MIGRATIONS: Migration[] = [
     id: '008_recording_trash',
     sql: `ALTER TABLE recordings ADD COLUMN trash jsonb NOT NULL DEFAULT '[]';`,
   },
+  {
+    // AI-generated meeting-minutes summaries. One recording can have several
+    // (one per model tried, for comparison) — see services/summaryJobs.ts.
+    id: '009_recording_summaries',
+    sql: `
+      CREATE TABLE recording_summaries (
+        id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+        recording_id uuid NOT NULL REFERENCES recordings(id) ON DELETE CASCADE,
+        user_id      uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        model_key    text NOT NULL,
+        content      jsonb,
+        status       text NOT NULL DEFAULT 'processing'
+                       CHECK (status IN ('processing', 'done', 'failed')),
+        error        text,
+        created_at   timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX recording_summaries_recording_idx ON recording_summaries (recording_id, created_at DESC);
+    `,
+  },
 ];
 
 /** Applies pending migrations in order, each in its own transaction. Safe to run on every start. */
