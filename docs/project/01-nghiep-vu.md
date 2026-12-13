@@ -1,6 +1,6 @@
 # 1. Nghiệp vụ từng ứng dụng
 
-> Cập nhật: 2026-11-17 (VoiceScribe: thêm Thùng rác, validate tên người nói cụ thể, hướng dẫn lần đầu).
+> Cập nhật: 2026-12-13 (VoiceScribe: thêm tính năng tóm tắt nội dung cuộc họp bằng AI — đang làm, chưa merge main).
 > Nội dung dựa trên mã nguồn trong repo (backend, `packages/*`, `apps/*`) tại
 > thời điểm này. Chỗ nào chưa kiểm chứng trên máy thật được ghi rõ.
 
@@ -155,6 +155,16 @@ media, Báo cáo (xuất CSV, hộp thoại chọn nơi lưu), Thành viên, Cà
    phần tử thật (ghi âm/tải file, lọc tạp âm, bảng văn bản, nghe lại, sửa chữ, người nói, thùng rác, xuất
    file) kèm mô tả ngắn. Có thể Bỏ qua bất cứ lúc nào (nhớ luôn, không hiện lại), mở lại qua nút "?" ở
    thanh bên. Nếu người dùng chưa có bản ghi nào, các bước cần trang chi tiết tự bỏ qua.
+9. **Tóm tắt nội dung cuộc họp bằng AI** _(đang làm, nhánh `feat/voicescribe-meeting-summary`, chưa merge
+   main):_ từ trang chi tiết bản ghi đã chép lời xong, bấm "Tóm tắt cuộc họp" để mở trang riêng, chọn 1
+   trong các model AI được cấu hình sẵn (whitelist qua biến môi trường `SUMMARY_MODELS`) rồi bấm "Tóm tắt".
+   Model chỉ được dùng đúng nội dung bản chép lời, không được bịa thêm người phụ trách/hạn chót/quyết định
+   không có trong văn bản. Chạy nền (như chép lời, có trạng thái đang xử lý/xong/lỗi), kết quả gồm 5 phần:
+   tóm tắt ngắn, các ý chính (kèm mốc thời gian nếu có), quyết định, việc cần làm (người phụ trách/hạn/ghi
+   chú), vấn đề còn mở. Một bản ghi có thể có nhiều bản tóm tắt (nhiều model) để so sánh, chọn "Tóm tắt lại"
+   để thử model khác. Xuất ra file Excel riêng (3 sheet: Tổng quan, Nội dung chính, Quyết định & việc cần
+   làm) qua cùng cơ chế lưu file của Word/TXT/SRT. Chi tiết kỹ thuật xem
+   `docs/project/plans/2026-12-13-voicescribe-tom-tat-cuoc-hop.md`.
 
 ### 3.4 Thùng rác
 

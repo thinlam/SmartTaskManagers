@@ -5,6 +5,7 @@ import { LoginPage } from './pages/LoginPage';
 import { NewRecordingPage } from './pages/NewRecordingPage';
 import { LibraryPage } from './pages/LibraryPage';
 import { RecordingDetailPage } from './pages/RecordingDetailPage';
+import { SummaryPage } from './pages/SummaryPage';
 import { FoldersPage } from './pages/FoldersPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { OnboardingTour } from './components/OnboardingTour';
@@ -66,6 +67,14 @@ function Shell() {
           id={route.id}
           onBack={() => setRoute({ page: 'library' })}
           onChanged={bump}
+          onOpenSummary={(id) => setRoute({ page: 'summary', id })}
+        />
+      )}
+      {route.page === 'summary' && (
+        <SummaryPage
+          key={route.id}
+          id={route.id}
+          onBack={() => setRoute({ page: 'detail', id: route.id })}
         />
       )}
       {route.page === 'folders' && (

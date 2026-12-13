@@ -31,6 +31,7 @@ const FILE_FILTERS: Record<string, string> = {
   docx: 'Tài liệu Word',
   txt: 'Văn bản',
   srt: 'Phụ đề',
+  xlsx: 'Bảng tính Excel',
 };
 
 /** Thrown when the user closes the "Save as" dialog without choosing a place. */
@@ -43,7 +44,7 @@ export class SaveCancelled extends Error {}
  * file to the system share sheet ("Save to Files", Drive, Zalo...). In a browser it is a
  * normal download.
  */
-async function saveBlob(blob: Blob, fileName: string): Promise<string> {
+export async function saveBlob(blob: Blob, fileName: string): Promise<string> {
   const { Capacitor } = await import('@capacitor/core');
   if (Capacitor.isNativePlatform()) {
     const { Filesystem, Directory } = await import('@capacitor/filesystem');

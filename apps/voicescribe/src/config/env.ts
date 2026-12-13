@@ -1,3 +1,5 @@
+import { loadSummaryModels, type SummaryModelConfig } from './summaryModels.js';
+
 /**
  * Reads required environment variables and fails fast with a clear
  * message if any are missing, instead of letting a later network call
@@ -23,6 +25,10 @@ export interface AppConfig {
   chunkConcurrency: number;
   /** Where completed recordings' original audio is kept so it can be streamed back for playback. */
   audioStorageDir: string;
+  /** Whitelisted AI models the "meeting summary" feature may call — see SUMMARY_MODELS. */
+  summaryModels: SummaryModelConfig[];
+  /** Summaries running at the same time across all users (separate from maxConcurrentJobs — chat calls, not ASR). */
+  maxConcurrentSummaryJobs: number;
 }
 
 const DEV_JWT_SECRET = 'voicescribe-dev-only-secret-change-before-deploying';
@@ -64,6 +70,8 @@ export function loadConfig(): AppConfig {
   const maxConcurrentJobs = positiveInt(process.env.MAX_CONCURRENT_JOBS, 2);
   const chunkConcurrency = positiveInt(process.env.CHUNK_CONCURRENCY, 3);
   const audioStorageDir = process.env.AUDIO_STORAGE_DIR?.trim() || 'voicescribe-audio';
+  const summaryModels = loadSummaryModels(process.env.SUMMARY_MODELS);
+  const maxConcurrentSummaryJobs = positiveInt(process.env.MAX_CONCURRENT_SUMMARY_JOBS, 2);
   return {
     hfToken,
     port,
@@ -75,5 +83,7 @@ export function loadConfig(): AppConfig {
     maxConcurrentJobs,
     chunkConcurrency,
     audioStorageDir,
+    summaryModels,
+    maxConcurrentSummaryJobs,
   };
 }

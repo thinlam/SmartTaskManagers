@@ -8,6 +8,8 @@ import type {
   RecordingNote,
   RecordingStats,
   RecordingSummary,
+  RecordingSummaryEntry,
+  SummaryModelOption,
   TrashedSegment,
   User,
   Word,
@@ -184,6 +186,21 @@ export const api = {
       },
     ) => request<Recording>('PATCH', `/api/recordings/${id}`, { body: patch }),
     remove: (id: string) => request<void>('DELETE', `/api/recordings/${id}`),
+  },
+
+  summaries: {
+    listModels: () => request<SummaryModelOption[]>('GET', '/api/summary-models'),
+    create: (recordingId: string, modelKey: string) =>
+      request<RecordingSummaryEntry>('POST', `/api/recordings/${recordingId}/summaries`, {
+        body: { modelKey },
+      }),
+    list: (recordingId: string) =>
+      request<RecordingSummaryEntry[]>('GET', `/api/recordings/${recordingId}/summaries`),
+    get: (recordingId: string, summaryId: string) =>
+      request<RecordingSummaryEntry>(
+        'GET',
+        `/api/recordings/${recordingId}/summaries/${summaryId}`,
+      ),
   },
 };
 

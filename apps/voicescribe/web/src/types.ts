@@ -111,10 +111,47 @@ export interface RecordingStats {
   totalDurationSec: number;
 }
 
+export interface SummaryModelOption {
+  modelKey: string;
+  label: string;
+}
+
+export interface SummaryItem {
+  y: string;
+  moc?: string;
+}
+
+export interface SummaryTask {
+  viec: string;
+  nguoiPhuTrach?: string;
+  han?: string;
+  ghiChu?: string;
+}
+
+export interface SummaryContent {
+  tieuDe: string;
+  tomTat: string;
+  cacYChinh: SummaryItem[];
+  quyetDinh: string[];
+  viecCanLam: SummaryTask[];
+  vanDeConMo: string[];
+}
+
+export interface RecordingSummaryEntry {
+  id: string;
+  recordingId: string;
+  modelKey: string;
+  content: SummaryContent | null;
+  status: RecordingStatus;
+  error: string | null;
+  createdAt: string;
+}
+
 export type Route =
   | { page: 'new' }
   | { page: 'library'; folderId?: string }
   | { page: 'detail'; id: string }
+  | { page: 'summary'; id: string }
   | { page: 'folders' }
   | { page: 'settings' };
 
