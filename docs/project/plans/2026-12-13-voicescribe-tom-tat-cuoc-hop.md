@@ -1,6 +1,6 @@
 # Tóm tắt nội dung cuộc họp (VoiceScribe)
 
-> Trạng thái: code xong, chưa commit, chưa kiểm chứng với Hugging Face thật · Tạo: 2026-12-13 · Nhánh: `feat/voicescribe-meeting-summary`
+> Trạng thái: đã merge vào `main` (commit merge `eb4db3d`), chưa kiểm chứng với Hugging Face thật · Tạo: 2026-12-13 · Nhánh gốc: `feat/voicescribe-meeting-summary`
 > Người dùng đã duyệt: xuất Excel client-side, queue tóm tắt riêng (không chung với chép lời).
 
 ## Mục tiêu / nghiệp vụ
