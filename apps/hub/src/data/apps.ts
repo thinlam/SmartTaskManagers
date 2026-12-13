@@ -209,10 +209,10 @@ export const DEFAULT_APPS: AppEntry[] = [
         note: 'Setup.exe · kết nối sẵn tới máy chủ VoiceScribe (Railway)',
         actionLabel: 'Tải Setup.exe',
         downloadUrl:
-          'https://github.com/thinlam/SmartTaskManagers/releases/download/voicescribe-v0.2.15/voicescribe_0.2.15_x64-setup.exe',
+          'https://github.com/thinlam/SmartTaskManagers/releases/download/voicescribe-v0.2.16/voicescribe_0.2.16_x64-setup.exe',
         installer: {
-          version: '0.2.15',
-          sha256: 'ede1742d10d94b39f62efe037f87138b5a2e8323d0c07c00d3e38c76767dceb5',
+          version: '0.2.16',
+          sha256: '1c706e79d935aceeee3ed7faf133b15758c8c4b336274e767fce2dedd0d97267',
           installerType: 'nsis',
           silentArgs: ['/S'],
           startMenuShortcut: 'VoiceScribe\\voicescribe.lnk',
@@ -223,10 +223,10 @@ export const DEFAULT_APPS: AppEntry[] = [
         note: 'Dùng nếu công ty/tổ chức bạn yêu cầu cài qua MSI',
         actionLabel: 'Tải .msi',
         downloadUrl:
-          'https://github.com/thinlam/SmartTaskManagers/releases/download/voicescribe-v0.2.15/voicescribe_0.2.15_x64_en-US.msi',
+          'https://github.com/thinlam/SmartTaskManagers/releases/download/voicescribe-v0.2.16/voicescribe_0.2.16_x64_en-US.msi',
         installer: {
-          version: '0.2.15',
-          sha256: '2fe805ee96ac44c9cf3d5db97f1c3700d3b9f45b7b5cb4d6db1f7b76ec3170b1',
+          version: '0.2.16',
+          sha256: '5e9a106e531acfa0e5359555125a5144b486698516309b23d7f388db23651dd3',
           installerType: 'msi',
           silentArgs: ['/qn'],
           startMenuShortcut: 'VoiceScribe\\voicescribe.lnk',
